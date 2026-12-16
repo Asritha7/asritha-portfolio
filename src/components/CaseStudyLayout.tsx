@@ -64,6 +64,17 @@ export function CaseStudyLayout({ study }: { study: Project }) {
           </a>
         ) : null}
 
+        {study.releaseUrl ? (
+          <a
+            href={study.releaseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mono-label mt-5 ml-5 inline-flex items-center gap-1 hover:!text-terra"
+          >
+            Runnable release and evidence ↗
+          </a>
+        ) : null}
+
         <div className="mt-8 max-w-[220px]">
           <ProjectCover variant={coverVariantForSlug(study.slug)} ratio="3/2" />
         </div>
