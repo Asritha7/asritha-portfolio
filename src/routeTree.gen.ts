@@ -27,6 +27,7 @@ import { Route as WorkJobIntakeServiceRouteImport } from './routes/work.job-inta
 import { Route as WorkKafkaStrimziUpgradeRouteImport } from './routes/work.kafka-strimzi-upgrade'
 import { Route as WorkKeycloakIdentityFlowRouteImport } from './routes/work.keycloak-identity-flow'
 import { Route as WorkKubernetesCicdReliabilityRouteImport } from './routes/work.kubernetes-cicd-reliability'
+import { Route as WorkMedequiflowRouteImport } from './routes/work.medequiflow'
 import { Route as WorkObservabilityAndSlosRouteImport } from './routes/work.observability-and-slos'
 import { Route as WorkReliabilityMultiRegionInfrastructureRouteImport } from './routes/work.reliability-multi-region-infrastructure'
 import { Route as WorkRfidPinAuthenticationResearchRouteImport } from './routes/work.rfid-pin-authentication-research'
@@ -132,6 +133,11 @@ const WorkKubernetesCicdReliabilityRoute =
     path: '/work/kubernetes-cicd-reliability',
     getParentRoute: () => rootRouteImport,
   } as any)
+const WorkMedequiflowRoute = WorkMedequiflowRouteImport.update({
+  id: '/work/medequiflow',
+  path: '/work/medequiflow',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkObservabilityAndSlosRoute =
   WorkObservabilityAndSlosRouteImport.update({
     id: '/work/observability-and-slos',
@@ -178,6 +184,7 @@ export interface FileRoutesByFullPath {
   '/work/kafka-strimzi-upgrade': typeof WorkKafkaStrimziUpgradeRoute
   '/work/keycloak-identity-flow': typeof WorkKeycloakIdentityFlowRoute
   '/work/kubernetes-cicd-reliability': typeof WorkKubernetesCicdReliabilityRoute
+  '/work/medequiflow': typeof WorkMedequiflowRoute
   '/work/observability-and-slos': typeof WorkObservabilityAndSlosRoute
   '/work/reliability-multi-region-infrastructure': typeof WorkReliabilityMultiRegionInfrastructureRoute
   '/work/rfid-pin-authentication-research': typeof WorkRfidPinAuthenticationResearchRoute
@@ -202,6 +209,7 @@ export interface FileRoutesByTo {
   '/work/kafka-strimzi-upgrade': typeof WorkKafkaStrimziUpgradeRoute
   '/work/keycloak-identity-flow': typeof WorkKeycloakIdentityFlowRoute
   '/work/kubernetes-cicd-reliability': typeof WorkKubernetesCicdReliabilityRoute
+  '/work/medequiflow': typeof WorkMedequiflowRoute
   '/work/observability-and-slos': typeof WorkObservabilityAndSlosRoute
   '/work/reliability-multi-region-infrastructure': typeof WorkReliabilityMultiRegionInfrastructureRoute
   '/work/rfid-pin-authentication-research': typeof WorkRfidPinAuthenticationResearchRoute
@@ -228,6 +236,7 @@ export interface FileRoutesById {
   '/work/kafka-strimzi-upgrade': typeof WorkKafkaStrimziUpgradeRoute
   '/work/keycloak-identity-flow': typeof WorkKeycloakIdentityFlowRoute
   '/work/kubernetes-cicd-reliability': typeof WorkKubernetesCicdReliabilityRoute
+  '/work/medequiflow': typeof WorkMedequiflowRoute
   '/work/observability-and-slos': typeof WorkObservabilityAndSlosRoute
   '/work/reliability-multi-region-infrastructure': typeof WorkReliabilityMultiRegionInfrastructureRoute
   '/work/rfid-pin-authentication-research': typeof WorkRfidPinAuthenticationResearchRoute
@@ -255,6 +264,7 @@ export interface FileRouteTypes {
     | '/work/kafka-strimzi-upgrade'
     | '/work/keycloak-identity-flow'
     | '/work/kubernetes-cicd-reliability'
+    | '/work/medequiflow'
     | '/work/observability-and-slos'
     | '/work/reliability-multi-region-infrastructure'
     | '/work/rfid-pin-authentication-research'
@@ -279,6 +289,7 @@ export interface FileRouteTypes {
     | '/work/kafka-strimzi-upgrade'
     | '/work/keycloak-identity-flow'
     | '/work/kubernetes-cicd-reliability'
+    | '/work/medequiflow'
     | '/work/observability-and-slos'
     | '/work/reliability-multi-region-infrastructure'
     | '/work/rfid-pin-authentication-research'
@@ -304,6 +315,7 @@ export interface FileRouteTypes {
     | '/work/kafka-strimzi-upgrade'
     | '/work/keycloak-identity-flow'
     | '/work/kubernetes-cicd-reliability'
+    | '/work/medequiflow'
     | '/work/observability-and-slos'
     | '/work/reliability-multi-region-infrastructure'
     | '/work/rfid-pin-authentication-research'
@@ -327,6 +339,7 @@ export interface RootRouteChildren {
   WorkKafkaStrimziUpgradeRoute: typeof WorkKafkaStrimziUpgradeRoute
   WorkKeycloakIdentityFlowRoute: typeof WorkKeycloakIdentityFlowRoute
   WorkKubernetesCicdReliabilityRoute: typeof WorkKubernetesCicdReliabilityRoute
+  WorkMedequiflowRoute: typeof WorkMedequiflowRoute
   WorkObservabilityAndSlosRoute: typeof WorkObservabilityAndSlosRoute
   WorkReliabilityMultiRegionInfrastructureRoute: typeof WorkReliabilityMultiRegionInfrastructureRoute
   WorkRfidPinAuthenticationResearchRoute: typeof WorkRfidPinAuthenticationResearchRoute
@@ -463,6 +476,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkKubernetesCicdReliabilityRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/medequiflow': {
+      id: '/work/medequiflow'
+      path: '/work/medequiflow'
+      fullPath: '/work/medequiflow'
+      preLoaderRoute: typeof WorkMedequiflowRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work/observability-and-slos': {
       id: '/work/observability-and-slos'
       path: '/work/observability-and-slos'
@@ -535,6 +555,7 @@ const rootRouteChildren: RootRouteChildren = {
   WorkKafkaStrimziUpgradeRoute: WorkKafkaStrimziUpgradeRoute,
   WorkKeycloakIdentityFlowRoute: WorkKeycloakIdentityFlowRoute,
   WorkKubernetesCicdReliabilityRoute: WorkKubernetesCicdReliabilityRoute,
+  WorkMedequiflowRoute: WorkMedequiflowRoute,
   WorkObservabilityAndSlosRoute: WorkObservabilityAndSlosRoute,
   WorkReliabilityMultiRegionInfrastructureRoute:
     WorkReliabilityMultiRegionInfrastructureRoute,

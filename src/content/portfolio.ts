@@ -119,6 +119,7 @@ export type Project = {
   publicationUrl?: string;
   repositoryUrl?: string;
   liveUrl?: string;
+  releaseUrl?: string;
 
   // flags
   confidential: boolean;
@@ -936,6 +937,47 @@ export const PROJECTS: Project[] = [
 // Independently built public prototypes. Separate from employer work and research.
 export const INDEPENDENT_PROJECTS: Project[] = [
   {
+    slug: "medequiflow",
+    title: "MedEquiFlow: Verifiable Medicine Redistribution",
+    projectType: "Engineering Implementation",
+    year: "2026",
+    shortDescription:
+      "A decision-support prototype that forecasts medicine shortages and independently checks how proposed transfers affect donors and recipients.",
+    myContribution:
+      "Designed and built the independent project, from forecasting and constrained optimization through verification, the browser workflow, and a documented Docker release.",
+    cardResult:
+      "In held-out synthetic scenarios, the full policy reduced unmet demand by 47.04% versus no transfer. The expiry reduction target was missed.",
+    scopeNote:
+      "Built for the Build with Codex challenge. Results come from synthetic simulations, not clinical deployment or real patient outcomes.",
+    summaryProblem:
+      "A transfer can prevent a recipient shortage while creating a new shortage or reserve shortfall for the donor.",
+    summaryRole: "Independent design, implementation, evaluation, and release.",
+    summaryResult:
+      "Published a runnable source release and evidence pack with benefits, adverse outcomes, and limitations.",
+    problem:
+      "Medicine stock is time-sensitive: a transfer that looks safe in aggregate may arrive late or leave the donor short on a specific day.",
+    approach: [
+      "Forecast demand for seeded networks and propose constrained transfers of specific lots.",
+      "Independently replay each plan against no transfer under the same demand, receipts, and disruptions.",
+      "Compare donor and recipient outcomes day by day, then export scoped verification evidence.",
+    ],
+    decision: {
+      decision: "Separate the optimizer from the verifier and compare with no transfer.",
+      why: "A plausible transfer plan should not be its own proof that recipients benefit or donors are protected.",
+      tradeoff:
+        "The extra verification makes trade-offs visible but does not guarantee safety under unseen conditions.",
+    },
+    technologies: ["Python", "FastAPI", "OR-Tools", "React", "TypeScript", "Docker"],
+    outcome:
+      "Across 800 held-out synthetic cases, the full policy reduced unmet demand by 47.04% and stockout days by 53.33% versus no transfer. Expiry reduction was 0%; 200 cases showed both recipient benefit and donor harm.",
+    repositoryUrl: "https://github.com/Asritha7/medequiflow",
+    releaseUrl: "https://github.com/Asritha7/medequiflow/releases/tag/v1.0.0",
+    confidential: false,
+    featured: false,
+    categories: ["Backend", "APIs", "Research"],
+    tags: ["Python", "FastAPI", "OR-Tools", "React", "Docker"],
+  },
+  {
     slug: "runreviq",
     title: "Runreviq — Governed Operational Evidence",
     projectType: "Engineering Implementation",
@@ -1552,6 +1594,7 @@ export const TESTIMONIALS: Testimonial[] = [];
 // Map slug to typed route path for type-safe <Link to=...>
 export const PROJECT_ROUTE: Record<string, string> = {
   "goldman-sachs-platform-engineering": "/work/goldman-sachs-platform-engineering",
+  medequiflow: "/work/medequiflow",
   runreviq: "/work/runreviq",
   "job-intake-service": "/work/job-intake-service",
   // The 2026 Goldman Sachs work now lives in the combined case study above.
@@ -1573,6 +1616,7 @@ export function projectCtaLabel(p: Pick<Project, "projectType">): string {
     case "Published Research":
       return "View research";
     case "Engineering Implementation":
+      return "Read case study";
     case "Professional Work":
     default:
       return "Read sanitized case study";

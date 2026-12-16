@@ -8,6 +8,7 @@ import {
   CAPABILITIES,
   EXPERIENCE,
   CASE_STUDIES,
+  INDEPENDENT_PROJECTS,
   PROJECT_ROUTE,
 } from "@/content/portfolio";
 import { track } from "@/lib/analytics";
@@ -22,6 +23,10 @@ const URL = "https://asritha.dev/hiring-managers";
 const OG_IMAGE = "https://asritha.dev/og-image.jpg";
 
 const currentRole = EXPERIENCE[0];
+const startHere = [
+  ...CASE_STUDIES.slice(0, 1),
+  ...INDEPENDENT_PROJECTS.filter((study) => study.slug === "medequiflow"),
+];
 
 export const Route = createFileRoute("/hiring-managers")({
   head: () => ({
@@ -90,11 +95,11 @@ function HiringManagers() {
             Start here
           </h2>
           <p className="mt-3 text-[15px] text-text-secondary">
-            Two case studies covering my current service and infrastructure work, and earlier
-            automation delivery.
+            Start with my professional backend and infrastructure work, then see a public project
+            with runnable code and documented engineering trade-offs.
           </p>
           <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {CASE_STUDIES.slice(0, 2).map((study) => (
+            {startHere.map((study) => (
               <li key={study.slug}>
                 <Link
                   to={PROJECT_ROUTE[study.slug]}
